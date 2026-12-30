@@ -1,0 +1,804 @@
+/* Catch-all font. Declared first and without a unicode-range, so it matches every
+   character. CSS Fonts 3 §4.5.1: when several @font-face rules share the same
+   family and descriptors and their ranges overlap, the last one declared is the
+   first checked. The subset below is therefore declared second and wins for any
+   character it actually provides, leaving this 1.1 MB file to be fetched only
+   when it does not. Reversing the two would make every visitor download it. */
+@font-face {
+    font-family: 'CaskaydiaCodeNerdFont';
+    src: url('/static/fonts/cascadia-full.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'CaskaydiaCodeNerdFont';
+    src: url('/static/fonts/cascadia-site.v2.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    /* Nerd Font icons are Private Use Area codepoints, which no fallback font
+       can render. Swapping would show tofu boxes, so the text stays invisible
+       until the real font arrives instead. */
+    font-display: block;
+    unicode-range: U+0020-007E, U+00A0-017F, U+02C6-02C7, U+02C9, U+02D0, U+02D8-02DC,
+        U+2008, U+2010-2011, U+2013-2015, U+2017-201E, U+2020-2022, U+2024,
+        U+2026, U+2028, U+2030, U+2032-2033, U+2039-203A, U+203C, U+203E,
+        U+2044, U+20A0-20A1, U+20A3-20A4, U+20A6-20AE, U+20B1-20B2, U+20B4-20B5,
+        U+20B8-20BA, U+20BC-20BF, U+2105, U+2113, U+2116-2117, U+211E, U+2122,
+        U+2126, U+212E, U+2190-2195, U+21A8, U+21B2, U+21E1, U+21E3, U+2202,
+        U+2206, U+220F, U+2211-2212, U+2215, U+2219-221A, U+221E-221F, U+2229,
+        U+222B, U+2236, U+2248, U+2260-2265, U+2500-257F, U+25A0-25FF, U+E0B0,
+        U+E0B4, U+E0B6, U+E795, U+F408, U+F418, U+F42F, U+F43A, U+FFFD, U+F08C7,
+        U+F0AC6;
+}
+
+:root {
+    --background: rgb(18 6 21);
+    --foreground: #c2e1c5;
+    --color0: #120615;
+    --color1: #547A82;
+    --color2: #59AFB7;
+    --color3: #69BAAF;
+    --color4: #78C3A7;
+    --color5: #4FA8CC;
+    --color6: #54ACC7;
+    --color7: #c2e1c5;
+    --color8: #879d89;
+
+    --accent: var(--color6);
+    --accent-dark: var(--color1);
+    --mid: rgb(135 157 137);
+    --gray-light: 194, 225, 197;
+    --box-shadow: 0 2px 6px rgba(var(--mid), 25%), 0 8px 24px rgba(var(--mid), 33%), 0 16px 32px rgba(var(--mid), 33%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    font-family: 'CaskaydiaCodeNerdFont', ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+    font-weight: 400;
+}
+
+body {
+    background-color: var(--background);
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    padding-top: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+#ascii-beam {
+    display: block;
+    position: relative;
+    flex: 1 1 auto;
+    color: #FFFFFF;
+    white-space: pre;
+    padding: 0rem 1rem 0rem 1rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.beam-head {
+    position: absolute;
+    top: 0;
+    left: 1rem; /* matches the beam's own padding */
+    color: var(--color7);
+    text-shadow: 0 0 8px var(--color6);
+    will-change: transform;
+}
+
+/* Terminal prompt (starship-style) */
+.prompt {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: fit-content; /* keeps the link no wider than the bar */
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.prompt:hover {
+    filter: brightness(1.15);
+}
+
+.prompt:focus-visible {
+    outline: 2px solid var(--color6);
+    outline-offset: 2px;
+}
+
+.prompt .pseg,
+.prompt .psep {
+    color: var(--color0);
+}
+
+.prompt .pseg {
+    padding: 0 8px;
+}
+
+.prompt .psep {
+    padding: 0px;
+}
+
+.prompt .psep-start,
+.prompt .psep-end {
+    background-color: transparent;
+    padding: 0;
+}
+
+.prompt .seg-user {
+    background-color: var(--color3);
+}
+
+.prompt .seg-dir {
+    background-color: var(--color5);
+}
+
+.prompt .seg-branch {
+    background-color: var(--color6);
+}
+
+.prompt .seg-status {
+    background-color: var(--color1);
+}
+
+.prompt .seg-go {
+    background-color: var(--color2);
+}
+
+.prompt .seg-time {
+    background-color: var(--color4);
+}
+
+.prompt .sep-user {
+    color: var(--color3);
+    background-color: var(--color5);
+}
+
+.prompt .sep-dir {
+    color: var(--color5);
+    background-color: var(--color6);
+}
+
+.prompt .sep-branch {
+    color: var(--color6);
+    background-color: var(--color1);
+}
+
+.prompt .sep-status {
+    color: var(--color1);
+    background-color: var(--color2);
+}
+
+.prompt .sep-go {
+    color: var(--color2);
+    background-color: var(--color4);
+}
+
+.prompt .psep-start {
+    color: var(--color3);
+}
+
+.prompt .psep-end {
+    color: var(--color4);
+}
+
+main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: var(--foreground);
+}
+
+.latest {
+    border: 1px solid rgba(var(--gray-light), 0.12);
+    background-color: rgba(var(--gray-light), 0.03);
+    padding: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    color: var(--color6);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(var(--gray-light), 0.15);
+}
+
+.section-glyph {
+    color: var(--color3);
+    font-size: 1.25rem;
+}
+
+.post {
+    padding: 1.25rem 0;
+    border-bottom: 1px dashed rgba(var(--gray-light), 0.12);
+}
+
+.post:last-child {
+    border-bottom: none;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.post-title {
+    font-size: 1.1rem;
+}
+
+.post-title a {
+    color: var(--foreground);
+    text-decoration: none;
+}
+
+.post-title a:hover {
+    color: var(--color6);
+    text-decoration: underline;
+}
+
+.post-date {
+    color: var(--color8);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.post-excerpt {
+    color: var(--color8);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.tag {
+    font-size: 0.7rem;
+    color: var(--color0);
+    background-color: var(--color2);
+    padding: 0.1rem 0.6rem;
+    border-radius: 3px;
+}
+
+/* Article body typography */
+.article-body {
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--foreground);
+}
+
+.article-body p {
+    margin-bottom: 1rem;
+}
+
+.article-body h1,
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.article-body h1 {
+    font-size: 1.4rem;
+    color: var(--color6);
+}
+
+.article-body h2 {
+    font-size: 1.2rem;
+    color: var(--color6);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(var(--gray-light), 0.15);
+}
+
+.article-body h3 {
+    font-size: 1.05rem;
+    color: var(--color4);
+}
+
+.article-body h4 {
+    font-size: 0.95rem;
+    color: var(--color3);
+}
+
+.article-body a {
+    color: var(--color5);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.article-body a:hover {
+    color: var(--color6);
+}
+
+.article-body strong {
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+.article-body em {
+    color: var(--color4);
+}
+
+.article-body blockquote {
+    margin: 1.25rem 0;
+    padding: 0.5rem 1rem;
+    border-left: 3px solid var(--color2);
+    background-color: rgba(var(--gray-light), 0.04);
+    color: var(--color8);
+    font-style: italic;
+}
+
+.article-body ul,
+.article-body ol {
+    margin: 0 0 1rem 1.5rem;
+}
+
+.article-body li {
+    margin-bottom: 0.25rem;
+}
+
+.article-body ul {
+    list-style: square;
+}
+
+.article-body ul li::marker {
+    color: var(--color6);
+}
+
+.article-body code {
+    background-color: rgba(var(--gray-light), 0.08);
+    color: var(--color3);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.8em;
+}
+
+.article-body pre {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background-color: rgba(var(--gray-light), 0.04);
+    border: 1px solid rgba(var(--gray-light), 0.12);
+    border-radius: 4px;
+}
+
+.article-body pre code {
+    display: block;
+    padding: 0;
+    background-color: transparent;
+    color: var(--foreground);
+    line-height: 1.5;
+    font-size: 0.8rem;
+}
+
+.article-body hr {
+    border: none;
+    border-top: 1px dashed rgba(var(--gray-light), 0.2);
+    margin: 2rem 0;
+}
+
+.article-body img {
+    display: block;
+    max-width: 100%;
+    margin: 1.25rem auto;
+    border: 1px solid rgba(var(--gray-light), 0.15);
+    border-radius: 4px;
+}
+
+.article-body figure {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.article-body figure img {
+    margin-bottom: 0.5rem;
+}
+
+.article-body figcaption {
+    color: var(--color8);
+    font-size: 0.75rem;
+}
+
+.article-body table {
+    width: 100%;
+    margin: 1.25rem 0;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.article-body th,
+.article-body td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(var(--gray-light), 0.15);
+    text-align: left;
+}
+
+.article-body th {
+    background-color: rgba(var(--gray-light), 0.05);
+    color: var(--color6);
+}
+
+/* Tag filter chips
+   Link-specific overrides are scoped under .tag-cloud so the static .tag chips
+   in post headers do not inherit them. */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 1rem 0 1.5rem;
+}
+
+.tag-cloud .tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    text-decoration: none;
+}
+
+.tag-cloud .tag:hover {
+    background-color: var(--color3);
+}
+
+.tag-cloud .tag:focus-visible {
+    outline: 2px solid var(--color6);
+    outline-offset: 2px;
+}
+
+.tag-count {
+    font-size: 0.65rem;
+    color: var(--color0);
+    background-color: var(--color1);
+    border-radius: 2px;
+    padding: 0.05rem 0.3rem;
+}
+
+/* A post with no destination yet. Muted so it does not read as clickable. */
+.post-title .untitled {
+    color: var(--color8);
+}
+
+/* Home page
+   The filter row builds on .tag-cloud. Chips are outlined until selected, so
+   the active filter is the only solid one. */
+.intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Works for both the placeholder div and an <img>, which is cropped to fit. */
+.intro-pic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border: 2px solid var(--color3);
+    border-radius: 50%;
+    background-color: rgba(var(--gray-light), 0.05);
+    color: var(--color3);
+    font-size: 1.6rem;
+    object-fit: cover;
+}
+
+.intro-title {
+    font-size: 1.4rem;
+    color: var(--color6);
+}
+
+.intro-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+}
+
+.tag-filter .tag {
+    color: var(--color2);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--color1);
+}
+
+.tag-filter .tag:hover,
+.tag-filter .tag[aria-current] {
+    color: var(--color0);
+    background-color: var(--color3);
+}
+
+.tag-filter .tag-count {
+    color: inherit;
+    background-color: transparent;
+    padding: 0;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 1.5rem 2rem;
+}
+
+footer a {
+    color: var(--color5);
+    font-size: 0.85rem;
+    text-underline-offset: 2px;
+}
+
+/* Icon glyphs overhang their character cell, so the gap is wider than it looks. */
+.footer-icon {
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+footer a:hover {
+    color: var(--color3);
+}
+
+/* Article outline and reading progress, built by article.js.
+   The outline always sits against the left edge of the screen. By default it is
+   a full-height panel over the page, opened from the progress circle. On screens
+   with room beside the 860px column it is a plain sidebar instead. */
+.article-body h2,
+.article-body h3 {
+    scroll-margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.outline {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: min(20rem, 100vw - 76px - 2rem); /* leaves the circle uncovered */
+    padding: 1.25rem 1rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color1) transparent;
+    background-color: var(--background);
+    border-right: 1px solid var(--color1);
+}
+
+.outline[hidden] {
+    display: none;
+}
+
+.outline-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    color: var(--color4);
+}
+
+.outline ul {
+    list-style: none;
+}
+
+.outline a {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    border-left: 2px solid rgba(var(--gray-light), 0.12);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--color8);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.outline-h3 a {
+    padding-left: 1.75rem;
+}
+
+.outline a:hover {
+    color: var(--color6);
+}
+
+.outline a[aria-current] {
+    color: var(--foreground);
+    border-left-color: var(--color3);
+}
+
+.outline a:focus-visible {
+    outline: 2px solid var(--color6);
+    outline-offset: -2px;
+}
+
+.progress {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--background);
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+.progress:disabled {
+    cursor: default;
+}
+
+.progress:focus-visible {
+    outline: 2px solid var(--color6);
+    outline-offset: 2px;
+}
+
+.progress svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg); /* start filling from the top */
+}
+
+.progress circle {
+    fill: none;
+    stroke-width: 4;
+}
+
+.progress-track {
+    stroke: rgba(var(--gray-light), 0.15);
+}
+
+.progress-fill {
+    stroke: var(--color3);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.progress-label {
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.progress-hint {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color6);
+}
+
+@media (min-width: 1400px) {
+    .outline {
+        top: 4rem;
+        bottom: 2rem;
+        left: 1rem;
+        width: min(20rem, 50vw - 430px - 2.5rem);
+        padding: 0;
+        background-color: transparent;
+        border: none;
+    }
+
+    .progress {
+        right: 2rem;
+        bottom: 2rem;
+        width: 96px;
+        height: 96px;
+    }
+
+    .progress-label {
+        font-size: 19px;
+    }
+
+    .progress-hint {
+        font-size: 22px;
+    }
+}
+
+@media print {
+    .outline,
+    .progress {
+        display: none;
+    }
+}
+
+/* Responsive
+   Single copy of each breakpoint, ordered widest to narrowest, so a narrower
+   breakpoint always wins over a wider one at equal specificity. */
+@media (max-width: 1130px) {
+    header {
+        display: block;
+        padding-left: 1rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .seg-branch {
+        display: none;
+    }
+}
+
+@media (max-width: 707px) {
+    .seg-time {
+        display: none;
+    }
+
+    /* With the time gone the bar no longer fills the row, so center it. */
+    header {
+        padding-left: 0;
+    }
+
+    .prompt {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 550px) {
+    .seg-status {
+        display: none;
+    }
+
+    main {
+        padding: 1.5rem 1rem;
+    }
+
+    .latest {
+        padding: 1rem 0.75rem;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .post-header {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 425px) {
+    main {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .seg-dir,
+    .sep-dir {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .seg-go,
+    .sep-go {
+        display: none;
+    }
+
+    .prompt .pseg,
+    .prompt .psep {
+        font-size: 18px;
+    }
+
+    .prompt .pseg {
+        padding: 0 4px;
+    }
+}
