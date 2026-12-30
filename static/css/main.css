@@ -397,6 +397,7 @@ main {
 .article-body img {
     display: block;
     max-width: 100%;
+    height: auto; /* keeps the shape when width and height are set in the markup */
     margin: 1.25rem auto;
     border: 1px solid rgba(var(--gray-light), 0.15);
     border-radius: 4px;
@@ -433,6 +434,49 @@ main {
 .article-body th {
     background-color: rgba(var(--gray-light), 0.05);
     color: var(--color6);
+}
+
+/* A bookmarklet offered in an article: a link to drag to the bookmarks bar. */
+.article-body .bookmarklet {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 4px;
+    background-color: var(--color3);
+    color: var(--color0);
+    text-decoration: none;
+    cursor: grab;
+}
+
+.article-body .bookmarklet:hover {
+    background-color: var(--color4);
+    color: var(--color0);
+}
+
+.article-body .bookmarklet:focus-visible,
+.code-toggle summary:focus-visible {
+    outline: 2px solid var(--color6);
+    outline-offset: 2px;
+}
+
+/* Long code, collapsed until asked for. */
+.code-toggle {
+    margin-bottom: 1rem;
+}
+
+.code-toggle summary {
+    width: fit-content;
+    color: var(--color5);
+    cursor: pointer;
+}
+
+.code-toggle pre {
+    max-height: 30rem;
+    overflow-y: auto;
+}
+
+.article-body pre .comment {
+    font-size: inherit;
+    color: var(--color4);
 }
 
 /* Tag filter chips

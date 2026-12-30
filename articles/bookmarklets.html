@@ -5,12 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ryan_p_murphy::It's Still Your Browser</title>
+    <title>ryan_p_murphy::Bookmarklets and the Advent of Personalized Software</title>
     <link rel="preload" href="/static/fonts/cascadia-site.v2.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/static/css/main.css?v=5">
+    <link rel="stylesheet" href="/static/css/main.css?v=6">
     <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico">
     <script src="/static/js/main.js?v=7" defer></script>
-    <script src="/static/js/article.js?v=1" defer></script>
+    <script src="/static/js/article.js?v=2" defer></script>
 </head>
 
 <body>
@@ -37,35 +37,240 @@
         
 <section class="latest">
     <h2 class="section-title">
-        <span class="section-glyph"> 󰫆</span> It's Still Your Browser
+        <span class="section-glyph"> 󰫆</span> Bookmarklets and the Advent of Personalized Software
     </h2>
-    <p class="post-excerpt">Bookmarklets, and the control over the web we forgot we had.</p>
+    <p class="post-excerpt">How AI makes it practical to shape the web pages you use every day.</p>
 
     <article class="post" style="padding-top: 0;">
         <div class="post-header">
             <div class="post-tags">
                 <span class="tag">web</span>
             </div>
-            <time class="post-date" datetime="2026-12-28">2026-12-28</time>
+            <time class="post-date" datetime="2026-12-30">2026-12-30</time>
         </div>
         <div class="article-body">
             <h2>Introduction</h2>
-            
+            <p>A lot of my work tends to be manual data entry between various tools and applications. A strange amalgamation of a bookkeeper and a data plumber. I venture to say that is likely true for anyone that comes into contact with a computer as part of their work day.</p>
+            <p>I would read a value on one screen, type it into another, and check it against a third. No single step was hard. However, this constant context switching, stringing several interfaces together, each with its own layout and its own name for the same thing, taxes our minds bit by bit. These tiny mental blows add up, leaving us with little to spare for in-depth problem solving, as well as general enjoyment of the job.</p>
+            <p>I think this context switching cost is evident in the way AI tool interfaces have evolved. We have access to more connectors, allowing us to do more from the same window. This is a trend that I think will be further explored into 2027.</p>
+            <p>Amongst all of these flows is a pervasive feeling that my exact use case was not in mind when this software was created. As platforms grow and grow, and take on the concerns of bigger customers, I begin to wonder if ANYONE is served well by the software that has become the core of our work.</p>
+            <p>My solution to this is self-contained pieces of browser control that are tailored to my exact needs. These tools can be as niche as possible, even to the point of never seeing use beyond the computer they were made on. Triggerable by a single button press in the browser.</p>
 
-            <h2>When the web was simple</h2>
-            
+            <h2>What is a bookmarklet?</h2>
+            <p>That button is a bookmarklet. It sits in your bookmarks bar like any other bookmark, but it holds a bit of JavaScript instead of a web address. Click it, and the code runs on whatever page you are looking at.</p>
+            <p>I first learned about bookmarklets from a Hacker News article. Someone had discovered them and wanted to share, simply as a neat browser feature. I never expected that years later they would be a primitive to build on, one that would completely reshape my work.</p>
+            <p>The idea itself is much older. Netscape's JavaScript guide <a href="https://faculty.kfupm.edu.sa/ics/sukairi/490/Javascript/misc.htm">was showing people how to do it</a> back in 1997. No store, no installer, no account. Just a button that does the thing you wanted it to do.</p>
+            <p>If this sounds a lot like a browser extension, it is. Both are bits of code that change what a page can do for you. An extension can do more, like running on its own in the background, while a bookmarklet waits for you to click it. The bigger difference to me is where they live. A bookmarklet sits outside the influence and widespread sharing of something like the Chrome Web Store. Nobody has to approve it, and it doesn't have to appeal to anyone else. It can just be yours.</p>
+            <p>And that thing can be a lot. A bookmarklet can read what is on the page, fill in a form, check one list against another, or put a whole panel of its own on top. The button can know what page I am on and fill in what it can from there, which takes a lot of the brain work out. Why enter what can be inferred? Operations that used to take me hours now take seconds.</p>
+            <p>Here is one of mine to try. It copies any table on a page, ready to paste into a spreadsheet. Drag this button to your bookmarks bar:</p>
+            <p class="bookmarklet-row"><a class="bookmarklet" href="javascript:(function%20()%20%7B%0Aif%20(window.__tblPick)%20return%3B%0Awindow.__tblPick%20%3D%20true%3B%0Avar%20hl%20%3D%20null%2C%20po%20%3D%20''%3B%0Afunction%20ft(el)%20%7B%20return%20el%20%26%26%20el.closest%20%3F%20el.closest('table')%20%3A%20null%20%7D%0Afunction%20clr()%20%7B%20if%20(hl)%20%7B%20hl.style.outline%20%3D%20po%3B%20hl%20%3D%20null%20%7D%20%7D%0Afunction%20tsv(t)%20%7B%0Areturn%20Array.from(t.rows).map(function%20(r)%20%7B%0Areturn%20Array.from(r.cells).map(function%20(c)%20%7B%0Avar%20x%20%3D%20c.innerText.replace(%2F%5Cr%3F%5Cn%2B%2Fg%2C%20'%20').replace(%2F%5Ct%2Fg%2C%20'%20').trim()%3B%0Aif%20(%2F%5B%22%5D%2F.test(x))%20x%20%3D%20'%22'%20%2B%20x.replace(%2F%22%2Fg%2C%20'%22%22')%20%2B%20'%22'%3B%0Areturn%20x%20%2B%20'%5Ct'.repeat((c.colSpan%20%7C%7C%201)%20-%201)%0A%7D).join('%5Ct')%0A%7D).join('%5Cn')%0A%7D%0Afunction%20toast(m%2C%20ok)%20%7B%0Avar%20d%20%3D%20document.createElement('div')%3B%0Ad.textContent%20%3D%20m%3B%0Ad.style.cssText%20%3D%20'position%3Afixed%3Btop%3A16px%3Bright%3A16px%3Bz-index%3A2147483647%3Bpadding%3A10px%2016px%3Bborder-radius%3A6px%3Bfont%3A14px%20sans-serif%3Bcolor%3A%23fff%3Bbox-shadow%3A0%202px%208px%20rgba(0%2C0%2C0%2C.3)%3Bbackground%3A'%20%2B%20(ok%20%3F%20'%232e7d32'%20%3A%20'%23c62828')%3B%0Adocument.body.appendChild(d)%3B%0AsetTimeout(function%20()%20%7B%20d.remove()%20%7D%2C%202000)%0A%7D%0Afunction%20fb(s)%20%7B%0Avar%20a%20%3D%20document.createElement('textarea')%3B%0Aa.value%20%3D%20s%3B%0Aa.style.cssText%20%3D%20'position%3Afixed%3Bopacity%3A0'%3B%0Adocument.body.appendChild(a)%3B%0Aa.select()%3B%0Avar%20ok%20%3D%20document.execCommand('copy')%3B%0Aa.remove()%3B%0Areturn%20ok%0A%7D%0Afunction%20copy(t)%20%7B%0Avar%20s%20%3D%20tsv(t)%2C%20h%20%3D%20t.outerHTML%3B%0Aif%20(navigator.clipboard%20%26%26%20window.ClipboardItem)%20%7B%0Anavigator.clipboard.write(%5Bnew%20ClipboardItem(%7B%0A'text%2Fplain'%3A%20new%20Blob(%5Bs%5D%2C%20%7B%20type%3A%20'text%2Fplain'%20%7D)%2C%0A'text%2Fhtml'%3A%20new%20Blob(%5Bh%5D%2C%20%7B%20type%3A%20'text%2Fhtml'%20%7D)%0A%7D)%5D).then(function%20()%20%7B%0Atoast('Table%20copied%20('%20%2B%20t.rows.length%20%2B%20'%20rows)'%2C%20true)%0A%7D).catch(function%20()%20%7B%0Avar%20ok%20%3D%20fb(s)%3B%0Atoast(ok%20%3F%20'Table%20copied%20(text%20only)'%20%3A%20'Copy%20failed'%2C%20ok)%0A%7D)%0A%7D%20else%20%7B%0Avar%20ok%20%3D%20fb(s)%3B%0Atoast(ok%20%3F%20'Table%20copied%20(text%20only)'%20%3A%20'Copy%20failed'%2C%20ok)%0A%7D%0A%7D%0Afunction%20over(e)%20%7B%0Avar%20t%20%3D%20ft(e.target)%3B%0Aif%20(t%20%3D%3D%3D%20hl)%20return%3B%0Aclr()%3B%0Aif%20(t)%20%7B%20hl%20%3D%20t%3B%20po%20%3D%20t.style.outline%3B%20t.style.outline%20%3D%20'3px%20solid%20%231e88e5'%20%7D%0A%7D%0Afunction%20click(e)%20%7B%0Ae.preventDefault()%3B%0Ae.stopPropagation()%3B%0Avar%20t%20%3D%20ft(e.target)%3B%0Aend()%3B%0Aif%20(t)%20copy(t)%3B%0Aelse%20toast('No%20table%20there.%20Cancelled.'%2C%20false)%0A%7D%0Afunction%20key(e)%20%7B%20if%20(e.key%20%3D%3D%3D%20'Escape')%20%7B%20end()%3B%20toast('Cancelled'%2C%20false)%20%7D%20%7D%0Afunction%20end()%20%7B%0Aclr()%3B%0Adocument.removeEventListener('mouseover'%2C%20over%2C%20true)%3B%0Adocument.removeEventListener('click'%2C%20click%2C%20true)%3B%0Adocument.removeEventListener('keydown'%2C%20key%2C%20true)%3B%0Awindow.__tblPick%20%3D%20false%0A%7D%0Adocument.addEventListener('mouseover'%2C%20over%2C%20true)%3B%0Adocument.addEventListener('click'%2C%20click%2C%20true)%3B%0Adocument.addEventListener('keydown'%2C%20key%2C%20true)%3B%0Atoast('Click%20a%20table%20(Esc%20to%20cancel)'%2C%20true)%0A%7D)()%3B">Copy Table</a></p>
+            <p>Now click it, then click this table:</p>
+            <table>
+                <thead>
+                    <tr><th>Item</th><th>Color</th><th>Qty</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Trail tee</td><td>Navy</td><td>12</td></tr>
+                    <tr><td>Camp cap</td><td>Green</td><td>6</td></tr>
+                    <tr><td>Rain jacket</td><td>Black</td><td>2</td></tr>
+                    <tr><td>Hike sock</td><td>Grey</td><td>10</td></tr>
+                </tbody>
+            </table>
+            <p>The table gets a blue outline as you move over it, and a small message tells you when it has been copied. Paste it into a spreadsheet and every value should land in its own cell. Changed your mind? Press Esc.</p>
+            <p>It is not tied to this page. Try it on the next table you would have retyped by hand. It is a tiny thing, but so were the mental blows, and these add up in the other direction. Here is the code, if you want to read it before you run it. The comments explain each step in plain English:</p>
+            <details class="code-toggle">
+                <summary>Show the code</summary>
+                <pre><code><span class="comment">// Wrap everything up so it stays separate from the page's own code</span>
+(function () {
+  <span class="comment">// If the tool is already waiting for a click, don't start it twice</span>
+  if (window.__tblPick) return;
+  <span class="comment">// Leave a note on the page that the tool is now running</span>
+  window.__tblPick = true;
+  <span class="comment">// Remember which table is outlined, and what its outline looked like before</span>
+  var hl = null, po = '';
 
-            <h2>When we lost the thread</h2>
-            
+  <span class="comment">// Given the thing under the mouse, find the table it belongs to, if any</span>
+  function ft(el) { return el &amp;&amp; el.closest ? el.closest('table') : null }
+  <span class="comment">// Put the table's outline back to how it was</span>
+  function clr() { if (hl) { hl.style.outline = po; hl = null } }
 
-            <h2>It never stopped being yours</h2>
-            
+  <span class="comment">// Turn a table into plain text that a spreadsheet understands</span>
+  function tsv(t) {
+    <span class="comment">// Go through the table one row at a time</span>
+    return Array.from(t.rows).map(function (r) {
+      <span class="comment">// Go through the row one cell at a time</span>
+      return Array.from(r.cells).map(function (c) {
+        <span class="comment">// Read the cell's text, swapping line breaks and tabs for spaces</span>
+        var x = c.innerText.replace(/\r?\n+/g, ' ').replace(/\t/g, ' ').trim();
+        <span class="comment">// If the text has quote marks, write them the way spreadsheets expect</span>
+        if (/["]/.test(x)) x = '"' + x.replace(/"/g, '""') + '"';
+        <span class="comment">// If the cell is several columns wide, add blanks to keep things lined up</span>
+        return x + '\t'.repeat((c.colSpan || 1) - 1)
+      <span class="comment">// Put a tab between cells, which moves to the next column</span>
+      }).join('\t')
+    <span class="comment">// Put a line break between rows, which moves to the next row</span>
+    }).join('\n')
+  }
 
-            <h2>AI closes the gap</h2>
-            
+  <span class="comment">// Show a small message in the corner of the page</span>
+  function toast(m, ok) {
+    <span class="comment">// Make a new, empty box</span>
+    var d = document.createElement('div');
+    <span class="comment">// Put the message in it</span>
+    d.textContent = m;
+    <span class="comment">// Style it: top right corner, green for good news, red for bad</span>
+    d.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483647;padding:10px 16px;border-radius:6px;font:14px sans-serif;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);background:' + (ok ? '#2e7d32' : '#c62828');
+    <span class="comment">// Add the box to the page</span>
+    document.body.appendChild(d);
+    <span class="comment">// Take it away again after two seconds</span>
+    setTimeout(function () { d.remove() }, 2000)
+  }
+
+  <span class="comment">// Backup plan: an older way to copy, in case the modern one is blocked</span>
+  function fb(s) {
+    <span class="comment">// Make a text box</span>
+    var a = document.createElement('textarea');
+    <span class="comment">// Fill it with the text to copy</span>
+    a.value = s;
+    <span class="comment">// Make it invisible</span>
+    a.style.cssText = 'position:fixed;opacity:0';
+    <span class="comment">// Add it to the page</span>
+    document.body.appendChild(a);
+    <span class="comment">// Select the text, as if you had dragged over it</span>
+    a.select();
+    <span class="comment">// Copy it, as if you had pressed Ctrl+C, and note whether that worked</span>
+    var ok = document.execCommand('copy');
+    <span class="comment">// Remove the text box</span>
+    a.remove();
+    <span class="comment">// Report back whether the copy worked</span>
+    return ok
+  }
+
+  <span class="comment">// Copy the table to your clipboard</span>
+  function copy(t) {
+    <span class="comment">// Prepare two versions: plain text, and the table with its layout</span>
+    var s = tsv(t), h = t.outerHTML;
+    <span class="comment">// Check that this browser has the modern way to copy</span>
+    if (navigator.clipboard &amp;&amp; window.ClipboardItem) {
+      <span class="comment">// Put both versions on the clipboard</span>
+      navigator.clipboard.write([new ClipboardItem({
+        <span class="comment">// The plain text version, for spreadsheets and text editors</span>
+        'text/plain': new Blob([s], { type: 'text/plain' }),
+        <span class="comment">// The version with layout, for apps such as Word or email</span>
+        'text/html': new Blob([h], { type: 'text/html' })
+      <span class="comment">// If that worked...</span>
+      })]).then(function () {
+        <span class="comment">// ...say so, and how many rows were copied</span>
+        toast('Table copied (' + t.rows.length + ' rows)', true)
+      <span class="comment">// If it did not work...</span>
+      }).catch(function () {
+        <span class="comment">// ...try the backup plan</span>
+        var ok = fb(s);
+        <span class="comment">// Say how the backup plan went</span>
+        toast(ok ? 'Table copied (text only)' : 'Copy failed', ok)
+      })
+    <span class="comment">// If the browser does not have the modern way...</span>
+    } else {
+      <span class="comment">// ...go straight to the backup plan</span>
+      var ok = fb(s);
+      <span class="comment">// Say how it went</span>
+      toast(ok ? 'Table copied (text only)' : 'Copy failed', ok)
+    }
+  }
+
+  <span class="comment">// Runs each time the mouse moves onto something new</span>
+  function over(e) {
+    <span class="comment">// Find the table under the mouse</span>
+    var t = ft(e.target);
+    <span class="comment">// If it is the one already outlined, there is nothing to do</span>
+    if (t === hl) return;
+    <span class="comment">// Otherwise, clear the old outline</span>
+    clr();
+    <span class="comment">// If there is a table here, remember it and draw a blue outline around it</span>
+    if (t) { hl = t; po = t.style.outline; t.style.outline = '3px solid #1e88e5' }
+  }
+  <span class="comment">// Runs when you click</span>
+  function click(e) {
+    <span class="comment">// Stop the click from doing what it normally would, like opening a link</span>
+    e.preventDefault();
+    <span class="comment">// Keep the click from reaching the rest of the page</span>
+    e.stopPropagation();
+    <span class="comment">// Find the table you clicked</span>
+    var t = ft(e.target);
+    <span class="comment">// The choice is made, so stop watching the mouse and keyboard</span>
+    end();
+    <span class="comment">// If you clicked a table, copy it</span>
+    if (t) copy(t);
+    <span class="comment">// If you clicked anything else, cancel</span>
+    else toast('No table there. Cancelled.', false)
+  }
+  <span class="comment">// Runs when you press a key: Esc cancels, and other keys are ignored</span>
+  function key(e) { if (e.key === 'Escape') { end(); toast('Cancelled', false) } }
+
+  <span class="comment">// Clean up when the tool is finished</span>
+  function end() {
+    <span class="comment">// Remove the blue outline</span>
+    clr();
+    <span class="comment">// Stop watching the mouse move</span>
+    document.removeEventListener('mouseover', over, true);
+    <span class="comment">// Stop watching for clicks</span>
+    document.removeEventListener('click', click, true);
+    <span class="comment">// Stop watching the keyboard</span>
+    document.removeEventListener('keydown', key, true);
+    <span class="comment">// Note that the tool is no longer running, so it can be used again</span>
+    window.__tblPick = false
+  }
+
+  <span class="comment">// Everything above only describes the steps. The work starts here.</span>
+  <span class="comment">// Watch for the mouse moving over a table</span>
+  document.addEventListener('mouseover', over, true);
+  <span class="comment">// Watch for a click</span>
+  document.addEventListener('click', click, true);
+  <span class="comment">// Watch for the Esc key</span>
+  document.addEventListener('keydown', key, true);
+  <span class="comment">// Tell you what to do next</span>
+  toast('Click a table (Esc to cancel)', true)
+<span class="comment">// Run all of the above right away</span>
+})();</code></pre>
+            </details>
+            <p>Before I had a full build system, I made my bookmarklets with two small websites. <a href="https://caiorss.github.io/bookmarklet-maker/">Bookmarklet Maker</a> takes plain JavaScript and turns it into a button you can drag to your bookmarks bar. <a href="https://www.urldecoder.io/">URLDecoder</a> goes the other way, turning the scrambled address of a finished bookmarklet back into something you can read. That is all you need to get started.</p>
+
+            <h2>How the web got more complex</h2>
+            <p>Early on, I learned that I could edit the source of a page and change what it said. Just silly things, like putting my name in a Wikipedia page. Nobody else could see it, and it was gone as soon as I refreshed, but it opened my mind to what can be done with a local copy of a page, and to how the client and the server interact. What you saw on the page was close to what was in the source, so if a button did something, you had a decent chance of finding out what.</p>
+            <p>Then pages turned into applications. If you were to open up the source of a webpage built with a large scale framework like React.js, there is very little in there to tell you what is going on. Legacy software is its own kind of maze, with too much added on over the years and too much tech debt underneath. One button press can have so many hooks and side effects that it becomes near impossible to reason about in a timely manner.</p>
+            <p>To be fair, we got a lot for it. We can work in the same document at the same time, and run serious software without installing a thing. There have also always been skilled people who kept bending pages to their will. For everyone else, the access never went away. The know-how just got too expensive for someone with a job to do.</p>
+
+            <h2>The page still runs on your machine</h2>
+            <p>For all of that complexity, the finished page still lands in your browser, on your computer. You can read it, add to it, and fill it in with code of your own. The W3C, one of the main bodies behind web standards, calls the browser a user agent. One that <a href="https://w3.org/blog/2026/tag-note-explained-user-agents">"serves its user"</a>.</p>
+            <p>There is a limit, and it is a good one. You control what happens on your side, but the server still decides what it will accept. A bookmarklet can fill in the form for you. It can't give you permission to submit it.</p>
+
+            <h2>AI and personalized software</h2>
+            <p>My own tools started as scripts that I pasted into the browser console. One of them checks a list of scanned items against an order. Later it became a bookmarklet with a panel of its own: paste the list, click once, and see what doesn't match.</p>
+            <figure>
+                <a href="/static/img/bookmarklets/order-check.png"><img src="/static/img/bookmarklets/order-check.png" width="2000" height="1067" loading="lazy" alt="An order page with a bookmarklet panel on top that lists which scanned items do not match the order"></a>
+                <figcaption>An early version of the order check, running on a demo page with made-up data.</figcaption>
+            </figure>
+            <p>Today that same check is one tab in a larger toolkit. It opens to the tab that fits the page I am on, works out what kind of code I pasted, and marks the problems right on the order.</p>
+            <figure>
+                <a href="/static/img/bookmarklets/toolkit-today.png"><img src="/static/img/bookmarklets/toolkit-today.png" width="2000" height="1027" loading="lazy" alt="The same order page with a tabbed toolkit panel and problem rows highlighted on the order"></a>
+                <figcaption>The same check today, on the same made-up order.</figcaption>
+            </figure>
+            <p>These tools can also hold a line of reasoning. When you work with the same data every day, you end up asking the same questions in the same order, and landing on one of the same handful of answers. Why do that in your head every time? Work it out once, write it down as code, and let the tool hand you the conclusion.</p>
+            <p>Take a sheet I print to track down missing items. By hand, that means checking when an item went into its tote, ignoring any scans from before that because totes get reused, and then seeing what happened last. The sheet does this for every tote and tells you in plain words: "pat.example pulled it off in ZX" or "Delivered to ZY, but nobody logged pulling it." When the data can't settle it, it says that too: "It may still be on the belt." The evidence sits in the next column for anyone who wants to check the work.</p>
+            <figure>
+                <a href="/static/img/bookmarklets/suspense-sheet.png"><img src="/static/img/bookmarklets/suspense-sheet.png" width="1568" height="695" loading="lazy" alt="A printed sheet listing five totes, with a Where to look column that says who last handled each one or where it likely is"></a>
+                <figcaption>The "Where to look" column gives the conclusion, and "Last seen" shows the evidence. All names and records are made up.</figcaption>
+            </figure>
+            <p>Nobody was ever going to build that for me. It is far too niche, and that is exactly the point.</p>
+            <p>AI is what makes this practical. A search engine can find you someone else's answer. An AI can look at the page in front of you and monitor all network communications. I gave mine control of a browser so it could see what a button press really did, and it was able to understand the systems and state management at play far faster than I ever could.</p>
+            <p>It did not get everything right. The UI was the difficult part, and it needed a good amount of tweaking. That makes sense to me. How a tool looks and feels is the personal part of personalized software.</p>
+            <p>You don't have to be a programmer to do this either. Jared Newman, a technology writer, <a href="https://www.fastcompany.com/91311882/how-chatgpt-is-helping-bend-websites-to-my-will">builds bookmarklets with ChatGPT</a> and says "you don't need to know JavaScript to write powerful browser bookmarklets anymore."</p>
+            <p>You do have to be careful. A bookmarklet runs with your access, on a site you are already logged in to. In 2023, attackers <a href="https://krebsonsecurity.com/2023/05/discord-admins-hacked-by-malicious-bookmarks/">took over Discord communities</a> by talking admins into adding a malicious bookmark. I read a script before I run it, and I have an AI go over it as well. If you can't read the code yourself, ask an AI to list everything it reads, changes and sends, and try it somewhere harmless first. Expect some upkeep too, because a bookmarklet can break when the site underneath it changes.</p>
 
             <h2>Conclusion</h2>
-            
+            <p>If you want to make your first one, I recommend you start with data entry. Pick a form that you fill in all the time and notice which answers never change, or could be inferred from what is already on the page. Describe that to an AI and ask for a bookmarklet.</p>
+            <p>You may not even have to describe it. Claude, for example, has <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">a way to record yourself doing a task</a> so it can learn the steps, depending on your plan and computer.</p>
+            <p>The big platforms will keep growing, and they will keep having bigger customers than you or me to worry about. That's fine. The page still ends up in your browser, and the last little piece of it can be yours. Created for, and by, the end user.</p>
         </div>
     </article>
 

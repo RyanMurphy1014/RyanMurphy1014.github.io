@@ -10,7 +10,10 @@
 
     const headings = [...body.querySelectorAll("h2, h3")]
     const wide = matchMedia("(min-width: 1400px)") // keep in step with main.css
-    const words = body.textContent.trim().split(/\s+/).length
+    const countWords = (el) => el.textContent.trim().split(/\s+/).length
+    // Collapsed code is optional reading, so it does not count.
+    const words = [...body.querySelectorAll("details")]
+        .reduce((total, el) => total - countWords(el), countWords(body))
     const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE))
 
     function assignIds() {
